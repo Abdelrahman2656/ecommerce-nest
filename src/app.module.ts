@@ -11,15 +11,15 @@ import { UserModule } from './User/user/user.module';
 import { CategoryModule } from './User/Category/category.module';
 import { CartModule } from './Dashboard/cart/cart.module';
 import { OrderModule } from './User/Order/order.module';
-
+import { CacheModule } from '@nestjs/cache-manager';
+import { createKeyv } from '@keyv/redis';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath:resolve('./.env'),
-      isGlobal:true
-    }
-    ),
+      envFilePath: resolve('./.env'),
+      isGlobal: true,
+    }),
     ThrottlerModule.forRoot({
       throttlers: [
         {
@@ -28,18 +28,28 @@ import { OrderModule } from './User/Order/order.module';
         },
       ],
     }),
+    CacheModule.registerAsync({
+      useFactory: async () => {
+        return {
+          store: createKeyv('redis://localhost:6379'),
+        };
+      },
+      isGlobal:true
+    }),
     MongooseModule.forRoot(process.env.DB_URL as string),
     AuthModule,
-    UserModule,   
+    UserModule,
     CategoryModule,
     OrderModule,
     DashboardModule,
     SellerModule,
   ],
   controllers: [],
-  providers: [ {
+  providers: [
+    {
       provide: APP_GUARD,
       useClass: ThrottlerGuard,
-    },],
+    },
+  ],
 })
 export class AppModule {}

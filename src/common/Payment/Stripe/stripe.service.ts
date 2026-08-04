@@ -3,9 +3,10 @@ import { Request } from 'express';
 import Stripe from 'stripe';
 @Injectable()
 export class StripeServices {
+ 
   private readonly stripe = new Stripe(process.env.SECRET_KEY_STRIPE as string);
   private readonly endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  async checkOut({ line_items, customer_email, metadata }) {
+  async checkOut({ line_items, customer_email, metadata ,discounts}) {
     const session = await this.stripe.checkout.sessions.create({
       mode: 'payment',
       payment_method_types: ['card'],
@@ -14,6 +15,7 @@ export class StripeServices {
       metadata,
       line_items,
       customer_email,
+      discounts
     });
     return session;
   }
@@ -32,5 +34,11 @@ export class StripeServices {
       );
     }
     return event.data.object;
+  }
+
+  async createCoupon(params:Stripe.CouponCreateParams):Promise<Stripe.Response<Stripe.Coupon>>{
+  const coupon = await this.stripe.coupons.create(params
+);
+return coupon
   }
 }

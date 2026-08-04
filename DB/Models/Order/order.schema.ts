@@ -50,6 +50,9 @@ export class Order {
 
   @Prop({type:Number })
   finalPriceOrder:number
+ @Prop({type:Number ,default:0 })
+ discountAmount:number
+  
 }
 export const orderSchema = SchemaFactory.createForClass(Order);
 

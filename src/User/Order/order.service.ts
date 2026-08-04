@@ -13,6 +13,7 @@ import { Types } from 'mongoose';
 import { messages, OrderStatus, PaymentMethod } from 'src/common';
 import { StripeServices } from 'src/common/Payment/Stripe/stripe.service';
 import { CreateOrderDTO } from './DTO';
+import Stripe from 'stripe';
 
 @Injectable()
 export class OrderService {
@@ -25,7 +26,7 @@ export class OrderService {
   //create order
   async create(createOrderDTO: CreateOrderDTO, user: TUser): Promise<TOrder> {
     //get data from body
-    const { address, paymentMethod } = createOrderDTO;
+    const { address, paymentMethod ,discountAmount} = createOrderDTO;
     const userId = user._id;
     //find cart exist
     const cartExistence = await this.cartRepository.findOne(
@@ -49,7 +50,7 @@ export class OrderService {
       cart: cartExistence._id,
       address,
       paymentMethod,
-
+      discountAmount,
       productItems: cartExistence.products.map((obj) => {
         return {
           id: obj.productId._id,
@@ -65,6 +66,7 @@ export class OrderService {
         return acc + cur.productId['finalPrice'] * cur.quantity;
       }, 0),
     };
+   
     //create order
     const createdOrder = await this.orderRepository.create(order);
     if (!createdOrder) {
@@ -95,10 +97,23 @@ export class OrderService {
     if (!orderExistence) {
       throw new NotFoundException(messages.order.notFound);
     }
+     //discount
+     let discounts: Stripe.Checkout.SessionCreateParams.Discount[] = []
+    if(orderExistence.discountAmount > 0){
+    const coupon = await this.stripeServices.createCoupon({
+      percent_off:orderExistence.discountAmount,
+      duration:'once'
+    })
+    console.log(coupon);
+    discounts.push({coupon:coupon.id})
+    
+    }
+    console.log(discounts);
+    
     //prepare
     const line_items = orderExistence.productItems.map((product) => {
       return {
-        quantity: product.finalPrice,
+        quantity: product.quantity,
         price_data: {
           currency: 'egp',
           product_data: {
@@ -107,6 +122,7 @@ export class OrderService {
           },
           unit_amount: product.finalPrice * 100,
         },
+       
       };
     });
 
@@ -114,6 +130,7 @@ export class OrderService {
       line_items,
       customer_email: user['email'] || user.email,
       metadata: { orderId: orderExistence.id },
+      discounts
     });
     return session;
   }
