@@ -1,4 +1,4 @@
-import { IsEnum, IsNumber, IsString } from "class-validator"
+import { IsEnum, IsNumber, IsOptional, IsString } from "class-validator"
 import { OrderStatus, PaymentMethod } from "src/common"
 
 export class CreateOrderDTO{
@@ -11,6 +11,7 @@ export class CreateOrderDTO{
     paymentMethod:string
 
     @IsNumber()
+    @IsOptional()
     discountAmount:number
 
    
