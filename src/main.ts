@@ -7,6 +7,8 @@ import { raw } from 'express';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule,{rawBody:true});
+  //webhook
+  app.use('/user/order/webhook',raw({type: 'application/json'}))
   //helmet
   app.use(helmet());
   //cors
@@ -23,8 +25,7 @@ async function bootstrap() {
     .build();
   const documentation = SwaggerModule.createDocument(app, swagger);
   SwaggerModule.setup('swagger', app, documentation);
-  //webhook
-  app.use('/user/order/webhook',raw({type: 'application/json'}))
+  
   //validation
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }),

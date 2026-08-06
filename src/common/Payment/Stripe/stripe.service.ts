@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 import { Request } from 'express';
 import Stripe from 'stripe';
 @Injectable()
@@ -14,33 +14,85 @@ export class StripeServices {
       metadata,
       line_items,
       customer_email,
+      discounts
     });
-    if (discounts?.length) {
-      session.discounts = discounts;
-    }
+   
     return session;
   }
-  webhook(req: Request) {
-    let event = req.body;
-    // Only verify the event if you have an endpoint secret defined.
-    // Otherwise use the basic event deserialized with JSON.parse
-    if (this.endpointSecret) {
-      // Get the signature sent by Stripe
-      const signature = req.headers['stripe-signature'];
+webhook(req: Request) {
+  const signature = req.headers['stripe-signature'];
 
-      event = this.stripe.webhooks.constructEvent(
-        req.body,
-        signature as string,
-        this.endpointSecret,
-      );
-    }
-    return event.data.object;
+  if (!signature) {
+    throw new Error('Missing Stripe Signature');
   }
+
+  const event = this.stripe.webhooks.constructEvent(
+    req['rawBody'] as Buffer,
+    signature,
+    this.endpointSecret!,
+  );
+
+  return event.data.object;
+}
 
   async createCoupon(
     params: Stripe.CouponCreateParams,
   ): Promise<Stripe.Response<Stripe.Coupon>> {
     const coupon = await this.stripe.coupons.create(params);
     return coupon;
+  }
+
+  async createPaymentIntent(
+    amount: number,
+    currency: string = 'egp',
+  ): Promise<Stripe.Response<Stripe.PaymentIntent>> {
+    const paymentMethod = await this.createPaymentMethod();
+    const paymentIntent = await this.stripe.paymentIntents.create({
+      amount: amount * 100,
+      currency,
+      
+      automatic_payment_methods: {
+        enabled: true,
+        allow_redirects: 'never',
+      },
+      payment_method: paymentMethod.id,
+    });
+    console.log(paymentIntent.status);
+    return paymentIntent;
+  }
+
+  async createPaymentMethod(
+    token: string = 'tok_visa',
+  ): Promise<Stripe.Response<Stripe.PaymentMethod>> {
+    const paymentMethod = await this.stripe.paymentMethods.create({
+      type: 'card',
+      card: { token },
+    });
+    return paymentMethod;
+  }
+
+  async retrievePaymentIntent(
+    id: string,
+  ): Promise<Stripe.Response<Stripe.PaymentIntent>> {
+    const paymentMethod = await this.stripe.paymentIntents.retrieve(id);
+    return paymentMethod;
+  }
+
+  async confirmPaymentIntent(id: string):Promise<Stripe.Response<Stripe.PaymentIntent>> {
+    const intent = await this.retrievePaymentIntent(id);
+     if (!intent) {
+      throw new BadRequestException('Invalid-intent');
+    }
+    const paymentIntent = await this.stripe.paymentIntents.confirm(
+      intent.id,
+      {
+        payment_method: 'pm_card_visa',
+      },
+    );
+    console.log(paymentIntent);
+    if(paymentIntent.status !='succeeded'){
+    throw new BadRequestException('Fail To Confirm Payment')
+    }
+   return paymentIntent
   }
 }

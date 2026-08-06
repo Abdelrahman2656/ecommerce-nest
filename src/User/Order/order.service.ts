@@ -12,8 +12,8 @@ import { Request } from 'express';
 import { Types } from 'mongoose';
 import { messages, OrderStatus, PaymentMethod } from 'src/common';
 import { StripeServices } from 'src/common/Payment/Stripe/stripe.service';
-import { CreateOrderDTO } from './DTO';
 import Stripe from 'stripe';
+import { CreateOrderDTO } from './DTO';
 
 @Injectable()
 export class OrderService {
@@ -99,7 +99,7 @@ export class OrderService {
     }
      //discount
      let discounts: Stripe.Checkout.SessionCreateParams.Discount[] = []
-    if(orderExistence.discountAmount > 0){
+    if(orderExistence.discountAmount){
     const coupon = await this.stripeServices.createCoupon({
       percent_off:orderExistence.discountAmount,
       duration:'once'
@@ -125,20 +125,24 @@ export class OrderService {
        
       };
     });
-
+ 
     const session = await this.stripeServices.checkOut({
       line_items,
       customer_email: user['email'] || user.email,
       metadata: { orderId: orderExistence.id },
       discounts
     });
+
+    
     return session;
   }
   //webhook
   async webhook(req: Request) {
-    const sessionObj = await this.stripeServices.webhook(req);
+    const sessionObj = await this.stripeServices.webhook(req)as Stripe.Checkout.Session;
     //get order id
-    const orderId = sessionObj.metadata.orderId;
+    const orderId = sessionObj.metadata?.orderId;
+
+    
     //update order status
     const order = await this.orderRepository.findOneAndUpdate(
       { _id: orderId },

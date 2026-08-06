@@ -51,8 +51,9 @@ export class Order {
   @Prop({type:Number })
   finalPriceOrder:number
  @Prop({type:Number ,default:0 })
- discountAmount:number
-  
+ discountAmount?:number
+  @Prop({type:String })
+  intentId:string
 }
 export const orderSchema = SchemaFactory.createForClass(Order);
 
