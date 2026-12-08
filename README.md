@@ -19,25 +19,206 @@ This is an e-commerce application built with NestJS featuring:
 
 ## Architecture
 
-![System architecture](./docs/architecture/image-1.png)
-
 The system follows a layered, module-oriented architecture with five logical domains:
 
-| Color | Domain | Role |
-|-------|--------|------|
-| 🟦 Blue | Application & access | API client, access controls, Nest entry point |
-| 🟩 Green | Catalog management | Categories & products (browse, admin, seller) |
-| 🟥 Red/Pink | Shopping & orders | Orders, carts, stock checks |
-| 🟧 Orange | Identity & accounts | Authentication, users, email delivery |
-| ⬜ Bottom | Persistence & integrations | MongoDB document stores, Cloudinary media, Stripe payments |
+| Domain | Color | Role |
+|--------|-------|------|
+| Application & Access | 🟦 Blue | API client, access controls, Nest entry point |
+| Catalog Management | 🟩 Green | Categories & products (browse, admin, seller) |
+| Shopping & Orders | 🟥 Red/Pink | Orders, carts, stock checks |
+| Identity & Accounts | 🟧 Orange | Authentication, users, email delivery |
+| Persistence & Integrations | ⬜ Bottom | MongoDB stores, Cloudinary media, Stripe payments |
 
-**Key Components:**
+### System Architecture Diagram
 
-- **Auth Module** (`src/Auth/`): Authentication controller, service, DTOs, and schemas
-- **User Module** (`src/User/`): Order management, user profile
-- **Dashboard Module** (`src/Dashboard/`): Cart functionality, admin interfaces
-- **Seller Module** (`src/Seller/`): Product management for sellers
-- **Common Services** (`src/common/`): Stripe payments, Cloudinary uploads, security guards, utilities
+```mermaid
+flowchart TD
+    %% Top layer - Application and Access
+    subgraph LAYER1 ["Application & Access"]
+        APIClient[("API Client")]
+        AccessControls["Access Controls"]
+        AppModule["Nest Application\napp.module.ts"]
+        APIClient -->|requests| AppModule
+        AccessControls -->|guards| AppModule
+    end
+
+    %% Layer 2 - Catalog Management
+    subgraph LAYER2 ["Catalog Management"]
+        CatBrowseRoutes["Category Browse Routes"]
+        CatAdminRoutes["Admin Category Routes"]
+        SellerProductRoutes["Seller Product Routes"]
+        CatBrowseService["Category Browse Service"]
+        CatAdminService["Category Admin Service"]
+        ProductService["Product Service"]
+    end
+
+    %% Layer 3 - Shopping & Orders
+    subgraph LAYER3 ["Shopping & Orders"]
+        OrderRoutes["Order Routes"]
+        CartRoutes["Cart Routes\ncart.controller.ts"]
+        OrderService["Order Service"]
+        CartService["Cart Service"]
+    end
+
+    %% Layer 4 - Identity & Accounts
+    subgraph LAYER4 ["Identity & Accounts"]
+        AuthRoutes["Authentication Routes\nauth.controller.ts"]
+        UserService["User Service\nuser.service.ts"]
+        UserRoutes["User Routes\nuser.controller.ts"]
+        AuthService["Authentication Service\nauth.service.ts"]
+    end
+
+    %% Bottom layer - Persistence & Integrations
+    subgraph LAYER5 ["Persistence & Integrations"]
+        CatDocs[("Category Documents\ncategory.schema.ts")]
+        OrderDocs[("Order Documents\norder.schema.ts")]
+        ProdDocs[("Product Documents\nproduct.schema.ts")]
+        CartDocs[("Cart Documents\ncart.schema.ts")]
+        UserDocs[("User Documents\nuser_schema.ts")]
+        Cloudinary["Cloud Media Service\ncloud.service.ts"]
+        Stripe["Stripe Payments\nstripe.service.ts"]
+        Redis["Redis Cache\nCacheModule"]
+        Email["Email Delivery\nsend-email.utils.ts"]
+    end
+
+    %% Connections
+    AppModule -->|requests| CatBrowseRoutes
+    AppModule -->|requests| SellerProductRoutes
+    AppModule -->|requests| OrderRoutes
+    AppModule -->|requests| CartRoutes
+    AppModule -->|requests| AuthRoutes
+    AppModule -->|requests| UserRoutes
+
+    CatBrowseRoutes -->|calls| CatBrowseService
+    CatAdminRoutes -->|checks category| CatAdminService
+    SellerProductRoutes -->|calls| ProductService
+
+    OrderRoutes -->|calls| OrderService
+    CartRoutes -->|calls| CartService
+
+    AuthRoutes -->|calls| AuthService
+
+    CatBrowseService -->|documents| CatDocs
+    ProductService -->|creates product| ProdDocs
+    OrderService -->|checks stock| OrderDocs
+    CartService -->|finds or saves cart| CartDocs
+    AuthService -->|looks up and creates user| UserDocs
+
+    ProductService -->|uploads images| Cloudinary
+    OrderService -->|payment| Stripe
+    AuthService -->|sends confirmation| Email
+
+    %% Styling
+    classDef blue fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef green fill:#e8f5e9,stroke:#1b5e20,stroke-width:2px
+    classDef red fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    classDef orange fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef gray fill:#f5f5f5,stroke:#424242,stroke-width:2px
+
+    class APIClient,AccessControls,AppModule blue
+    class CatBrowseRoutes,CatAdminRoutes,SellerProductRoutes,CatBrowseService,CatAdminService,ProductService green
+    class OrderRoutes,CartRoutes,OrderService,CartService red
+    class AuthRoutes,UserService,UserRoutes,AuthService orange
+    class CatDocs,OrderDocs,ProdDocs,CartDocs,UserDocs,Cloudinary,Stripe,Redis,Email gray
+```
+
+### Detailed Layer Breakdown
+
+#### 1. Application & Access (Top)
+The external entry point of the system. Requests flow from the **API Client** through access controls before reaching the Nest application.
+
+- **API Client** — external web/mobile frontend that sends requests.
+- **Access Controls** — authentication/authorization layer using `APP_GUARD` with `ThrottlerGuard` (rate limiting: 10 req/min), `AuthenticationGuard`, and `AuthorizationGuard` in `src/common/Guards`.
+- **Nest Application (`app.module.ts`)** — root module wiring Config, Mongoose (MongoDB), Throttler, Cache (Redis), and all feature modules.
+
+**Code correspondence:** `src/app.module.ts`, `src/common/Guards/`, `src/common/Interceptor/cloud.interceptor.ts`.
+
+#### 2. Catalog Management (Green)
+Three sub-services with clear separation of concerns:
+
+- **Category browse routes** → **Category browse service** → Category documents → Cloud media service
+- **Admin category routes** → **Category admin service** → checks category
+- **Seller product routes** → **Product service** → creates product → Product documents
+
+**Code correspondence:**
+- `src/User/Category/` (category controller/service/DTO)
+- `src/Seller/Product/` (product controller/service/DTO)
+- `src/common/Service/cloud.service.ts`, `src/common/Utils/multer.ts` (uploads images / Cloudinary)
+
+#### 3. Shopping & Orders (Red/Pink)
+Handles order processing, cart management, and payment integration:
+
+- **Order routes** → **Order service** → checks stock → Order documents
+- **Cart routes** → **Cart service** → finds or saves cart → Cart repository → Cart documents
+- **Stripe payments** → Product documents
+
+**Code correspondence:**
+- `src/User/Order/` (order controller/service/DTO)
+- `src/Dashboard/cart/` (cart controller/service/DTO)
+- `src/common/Payment/Stripe/stripe.service.ts` (+ Paymod variant)
+
+#### 4. Identity & Accounts (Orange)
+Handles authentication, user management, and email delivery:
+
+- **Authentication routes** → **Authentication service** → looks up and creates user → User repository → User documents
+- **User service** → User routes
+- Sends confirmation → **Email delivery**
+
+**Code correspondence:**
+- `src/Auth/` (auth controller/service/DTO/Schemas)
+- `src/User/user/` (user module)
+- `src/common/Service/token.service.ts`, `src/common/Utils/send-email.utils.ts`
+
+#### 5. Persistence & Integrations (Bottom)
+Data stores and external integrations:
+
+- **MongoDB document stores**: Category, Order, Product, Cart, User (each with its own `.schema.ts`)
+- **Cloudinary** (`cloud.service.ts`) — image uploads
+- **Stripe** — payment processing
+- **Redis** — caching (CacheModule, Keyv)
+- **Email delivery** — confirmation emails
+
+**Code correspondence:** `src/DB/` (schemas), `src/common/Service/`, `src/common/Utils/send-email.utils.ts`.
+
+### Request Flow
+
+1. API client sends requests to domain routes (category, product, order, cart, auth, user).
+2. Routes register with their controllers/services.
+3. Services call down to repositories → MongoDB collections.
+4. Side effects branch out:
+   - Product uploads → Cloudinary (images)
+   - Cart/order actions → Stripe (payments)
+   - Auth events → email delivery (confirmations)
+5. Throttler + access controls wrap every request at the edge.
+
+### Code Organization
+
+```
+src/
+├── Auth/                    # Authentication module
+├── User/                    # User & Order modules
+│   ├── user/
+│   ├── Order/
+│   └── Category/
+├── Dashboard/               # Cart module
+├── Seller/                  # Product module
+│   └── Product/
+├── DB/                      # MongoDB schemas
+└── common/                  # Shared infrastructure
+    ├── Guards/
+    ├── Payment/Stripe/
+    ├── Service/
+    ├── Utils/
+    └── Interceptor/
+```
+
+### Observations & Recommendations
+
+1. **Module boundary drift:** Order/Cart services appear under "Shopping and orders" in the diagram, but the code splits them between `src/User/Order` and `src/Dashboard/cart`. If dashboard cart is admin-facing, that's fine; otherwise consider consolidating cart logic under a single domain.
+
+2. **Missing in the diagram:** Redis cache layer and Throttler rate-limit guard are present in `app.module.ts` but not drawn. Worth adding as cross-cutting concerns.
+
+3. **Duplicate diagrams:** The architecture folder previously contained `image-1.png` and `image-2.png` which were byte-for-byte identical copies of the same diagram. Keep one canonical copy only.
 
 ## Project setup
 
