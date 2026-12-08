@@ -1,0 +1,10 @@
+{
+  "desiredContentHash": "edb8c5b64e8bbf7cad3c768a1e0f896f419816b1bfa27bff06a487622c8ffae1",
+  "docsUrl": "https://abdelrahman-team.docs.buildwithfern.com",
+  "starter": {
+    "repoOwner": "fern-api",
+    "repoName": "docs-starter-internal",
+    "commitSha": "572bf89d934c52de747c1fad185136827eeb0ce7",
+    "label": "2026-11-19-layout3-centered-tabs"
+  }
+}
