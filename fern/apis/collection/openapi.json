@@ -1,0 +1,3316 @@
+{
+  "info": {
+    "title": "Nest Js",
+    "version": "1.0.0"
+  },
+  "tags": [
+    {
+      "name": "User"
+    },
+    {
+      "name": "Category"
+    },
+    {
+      "name": "Product"
+    },
+    {
+      "name": "Cart"
+    },
+    {
+      "name": "Order"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Get User",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "get",
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "Get User"
+      },
+      "post": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "Webhook",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "post",
+        "x-fern-sdk-group-name": [
+          "Order"
+        ],
+        "x-fern-sdk-method-name": "Webhook"
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Nest Login",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "login"
+                  ],
+                  "properties": {
+                    "login": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Nest_Login": {
+                    "value": {
+                      "login": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OTllMmE3NDQ5ZDBhNzUwZmIwYjYwMmUiLCJpYXQiOjE3NzE5NzgwNzksImV4cCI6MTc3MTk4MTY3OX0.OCKSoDLeFRhc1-5_kmk-eNi1MGTrfg9UdMK6Txz5tbE",
+                      "message": "done"
+                    },
+                    "summary": "Nest Login"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"c9-DKlk2OkOrA35cNjwkD9RDmY+CaA\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postAuthLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Nest_Login": {
+                  "value": {
+                    "email": "a.elmonged870@gmail.com",
+                    "password": "Abdo@1234"
+                  },
+                  "summary": "Nest Login"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "Nest Login"
+      }
+    },
+    "/user/order": {
+      "post": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "Create Order",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "OrderData"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "OrderData": {
+                      "type": "object",
+                      "required": [
+                        "user",
+                        "cart",
+                        "address",
+                        "paymentMethod",
+                        "productItems",
+                        "finalPriceOrder",
+                        "_id",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "cart": {
+                          "type": "string"
+                        },
+                        "user": {
+                          "type": "string"
+                        },
+                        "address": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "productItems": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "title",
+                              "price",
+                              "discount",
+                              "finalPrice",
+                              "quantity",
+                              "_id"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "_id": {
+                                "type": "string"
+                              },
+                              "price": {
+                                "type": "integer"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "discount": {
+                                "type": "integer"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "finalPrice": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        },
+                        "paymentMethod": {
+                          "type": "string"
+                        },
+                        "finalPriceOrder": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Create_Order": {
+                    "value": {
+                      "message": "Order Created Successfully",
+                      "OrderData": {
+                        "__v": 0,
+                        "_id": "6a3c3d164c2f847b8a24c26b",
+                        "cart": "6a27353d5036501447c8db56",
+                        "user": "69a700a3fef1b9878d9d812e",
+                        "address": "zag",
+                        "createdAt": "2026-06-24T20:24:54.678Z",
+                        "updatedAt": "2026-06-24T20:24:54.678Z",
+                        "productItems": [
+                          {
+                            "id": "69b236cbe9b275446b6d13f3",
+                            "_id": "6a3c3d164c2f847b8a24c26c",
+                            "price": 30000,
+                            "title": "car6",
+                            "discount": 50,
+                            "quantity": 10,
+                            "finalPrice": 15000
+                          },
+                          {
+                            "id": "69b2372c0cb0437d606c6b98",
+                            "_id": "6a3c3d164c2f847b8a24c26d",
+                            "price": 30000,
+                            "title": "car6",
+                            "discount": 50,
+                            "quantity": 5,
+                            "finalPrice": 15000
+                          }
+                        ],
+                        "paymentMethod": "Cash",
+                        "finalPriceOrder": 225000
+                      }
+                    },
+                    "summary": "Create Order"
+                  },
+                  "Create_Order_2": {
+                    "value": {
+                      "message": "Order Created Successfully",
+                      "OrderData": {
+                        "__v": 0,
+                        "_id": "6a725d9d6b972b9b28f1b5a0",
+                        "cart": "6a27353d5036501447c8db56",
+                        "user": "69a700a3fef1b9878d9d812e",
+                        "address": "zag",
+                        "createdAt": "2026-08-04T21:46:05.528Z",
+                        "updatedAt": "2026-08-04T21:46:05.528Z",
+                        "orderStatus": "Pending",
+                        "productItems": [
+                          {
+                            "id": "69b236cbe9b275446b6d13f3",
+                            "price": 30000,
+                            "title": "car6",
+                            "discount": 50,
+                            "quantity": 10,
+                            "mainImage": {
+                              "public_id": "Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Product/5723ebd4-e428-4eb8-86e8-e8ecdfce96fe/MainImage/rohr70d9tzyvftmjashm",
+                              "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1773287112/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Product/5723ebd4-e428-4eb8-86e8-e8ecdfce96fe/MainImage/rohr70d9tzyvftmjashm.jpg"
+                            },
+                            "finalPrice": 15000
+                          }
+                        ],
+                        "paymentMethod": "Card",
+                        "discountAmount": 50,
+                        "finalPriceOrder": 150000
+                      }
+                    },
+                    "summary": "Create Order"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"25f-Ok7SpFETuIfNcFIoUeBLakDAZDI\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postUserOrder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "address",
+                  "paymentMethod"
+                ],
+                "properties": {
+                  "address": {
+                    "type": "string"
+                  },
+                  "paymentMethod": {
+                    "type": "string"
+                  },
+                  "discountAmount": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "examples": {
+                "Create_Order": {
+                  "value": {
+                    "address": "zag",
+                    "paymentMethod": "Cash"
+                  },
+                  "summary": "Create Order"
+                },
+                "Create_Order_2": {
+                  "value": {
+                    "address": "zag",
+                    "paymentMethod": "Card",
+                    "discountAmount": 50
+                  },
+                  "summary": "Create Order"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Order"
+        ],
+        "x-fern-sdk-method-name": "Create Order"
+      }
+    },
+    "/auth/signup": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "summary": "Nest Sign Up",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "data"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "email",
+                        "password",
+                        "_id",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string",
+                          "format": "email"
+                        },
+                        "password": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "examples": {
+                  "Nest_Sign_Up": {
+                    "value": {
+                      "data": {
+                        "__v": 0,
+                        "_id": "699e2a7449d0a750fb0b602e",
+                        "name": "dskfsdk",
+                        "email": "a.elmonged870@gmail.com",
+                        "password": "$2b$10$Ba4TKS4cXggliYaZnGkiFexRVqR5jRiJJEQVLRYyUEQ1.gybSlxEa",
+                        "createdAt": "2026-02-24T22:47:16.288Z",
+                        "updatedAt": "2026-02-24T22:47:16.288Z"
+                      },
+                      "message": "done"
+                    },
+                    "summary": "Nest Sign Up"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"10f-jwQZMsGCwg1wAM00BfUQGa1sRbE\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postAuthSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Nest_Sign_Up": {
+                  "value": {
+                    "name": "dskfsdk",
+                    "email": "a.elmonged870@gmail.com",
+                    "password": "Abdo@1234"
+                  },
+                  "summary": "Nest Sign Up"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "User"
+        ],
+        "x-fern-sdk-method-name": "Nest Sign Up"
+      }
+    },
+    "/user/category": {
+      "get": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "All Category",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "category"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "category": {
+                      "type": "object",
+                      "required": [
+                        "category",
+                        "totalCategory"
+                      ],
+                      "properties": {
+                        "category": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "_id",
+                              "name",
+                              "createdBy",
+                              "slug"
+                            ],
+                            "properties": {
+                              "_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "createdBy": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "totalCategory": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "All_Category": {
+                    "value": {
+                      "success": true,
+                      "category": {
+                        "category": [
+                          {
+                            "_id": "69a7035f92dee481cb95c999",
+                            "name": "Toys & Games",
+                            "slug": "Toys-and-Games",
+                            "createdBy": "69a700a3fef1b9878d9d812e"
+                          },
+                          {
+                            "_id": "69a78cbb867ce11608aec005",
+                            "name": "Toys ? Games",
+                            "slug": "Toys-Games",
+                            "createdBy": "69a700a3fef1b9878d9d812e"
+                          },
+                          {
+                            "_id": "69aa18aaec846b705a2d580f",
+                            "name": "category 1",
+                            "slug": "category-1",
+                            "createdBy": "69a700a3fef1b9878d9d812e"
+                          },
+                          {
+                            "_id": "69ab50138f3e7a45c115205d",
+                            "name": "category 6",
+                            "slug": "category-6",
+                            "image": {
+                              "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1772834834/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/10679/o6w7pwziruaj72k3kcyc.jpg"
+                            },
+                            "folderId": "10679",
+                            "createdBy": "69a700a3fef1b9878d9d812e"
+                          }
+                        ],
+                        "totalCategory": 4
+                      }
+                    },
+                    "summary": "All Category"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"2cb-3V3Liie08WX/vJ9n/SlzwJx2LL8\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getUserCategory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "All_Category": {
+                  "value": {
+                    "token": "754002"
+                  },
+                  "summary": "All Category"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "All Category"
+      }
+    },
+    "/dashboard/cart": {
+      "post": {
+        "tags": [
+          "Cart"
+        ],
+        "summary": "Create Cart",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "success",
+                    "CartData"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "CartData": {
+                      "type": "object",
+                      "required": [
+                        "user",
+                        "products",
+                        "discount",
+                        "createdBy",
+                        "_id",
+                        "createdAt",
+                        "updatedAt",
+                        "totalCartPrice",
+                        "totalCartPriceAfterDiscount",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "user": {
+                          "type": "string"
+                        },
+                        "discount": {
+                          "type": "integer"
+                        },
+                        "products": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "productId",
+                              "quantity",
+                              "finalPrice",
+                              "_id"
+                            ],
+                            "properties": {
+                              "_id": {
+                                "type": "string"
+                              },
+                              "quantity": {
+                                "type": "integer"
+                              },
+                              "productId": {
+                                "type": "string"
+                              },
+                              "finalPrice": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "totalCartPrice": {
+                          "type": "integer"
+                        },
+                        "totalCartPriceAfterDiscount": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Create_Cart": {
+                    "value": {
+                      "message": "Cart Created Successfully",
+                      "success": true,
+                      "CartData": {
+                        "__v": 0,
+                        "_id": "6a27353d5036501447c8db56",
+                        "user": "69a700a3fef1b9878d9d812e",
+                        "discount": 0,
+                        "products": [
+                          {
+                            "_id": "6a27353d5036501447c8db57",
+                            "quantity": 20,
+                            "productId": "69b236cbe9b275446b6d13f3",
+                            "finalPrice": 15000
+                          }
+                        ],
+                        "createdAt": "2026-06-08T21:33:49.580Z",
+                        "createdBy": "69a700a3fef1b9878d9d812e",
+                        "updatedAt": "2026-06-08T21:33:49.580Z",
+                        "totalCartPrice": 300000,
+                        "totalCartPriceAfterDiscount": 300000
+                      }
+                    },
+                    "summary": "Create Cart"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"1c5-kZ76jQZ2+C7wWH9/G9NZQnyQbaI\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postDashboardCart",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "productId",
+                  "quantity"
+                ],
+                "properties": {
+                  "quantity": {
+                    "type": "integer"
+                  },
+                  "productId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Create_Cart": {
+                  "value": {
+                    "quantity": 20,
+                    "productId": "69b236cbe9b275446b6d13f3"
+                  },
+                  "summary": "Create Cart"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Cart"
+        ],
+        "x-fern-sdk-method-name": "Create Cart"
+      }
+    },
+    "/seller/product": {
+      "post": {
+        "tags": [
+          "Product"
+        ],
+        "summary": "Create Product",
+        "responses": {
+          "200": {
+            "description": "Successful response"
+          }
+        },
+        "operationId": "postSellerProduct",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "name": "Toys ? Games"
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Product"
+        ],
+        "x-fern-sdk-method-name": "Create Product"
+      }
+    },
+    "/dashboard/category": {
+      "post": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "Create Category",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "CategoryData"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "CategoryData": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "createdBy",
+                        "_id",
+                        "slug",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Create_Category": {
+                    "value": {
+                      "message": "Category Created Successfully",
+                      "CategoryData": {
+                        "__v": 0,
+                        "_id": "69a7035f92dee481cb95c999",
+                        "name": "Toys & Games",
+                        "slug": "Toys-and-Games",
+                        "createdAt": "2026-03-03T15:50:55.420Z",
+                        "createdBy": "69a700a3fef1b9878d9d812e",
+                        "updatedAt": "2026-03-03T15:50:55.420Z"
+                      }
+                    },
+                    "summary": "Create Category"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"108-uOVp077VyEw7g7XW0WEAIoRSU6c\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "X-Powered-By": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "Express"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postDashboardCategory",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Create_Category": {
+                  "value": {
+                    "name": "Toys & Games"
+                  },
+                  "summary": "Create Category"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "Create Category"
+      }
+    },
+    "/user/category/paginate": {
+      "get": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "Category Paginate",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "category"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "category": {
+                      "type": "object",
+                      "required": [
+                        "Category Data",
+                        "Total Category",
+                        "limit",
+                        "totalPages",
+                        "page",
+                        "pagingCounter",
+                        "hasPrevPage",
+                        "hasNextPage",
+                        "prevPage"
+                      ],
+                      "properties": {
+                        "page": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "nextPage": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "prevPage": {
+                          "type": "integer"
+                        },
+                        "totalPages": {
+                          "type": "integer"
+                        },
+                        "hasNextPage": {
+                          "type": "boolean"
+                        },
+                        "hasPrevPage": {
+                          "type": "boolean"
+                        },
+                        "Category Data": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "_id",
+                              "name",
+                              "createdBy",
+                              "slug",
+                              "createdAt",
+                              "updatedAt",
+                              "__v",
+                              "id"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "__v": {
+                                "type": "integer"
+                              },
+                              "_id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "slug": {
+                                "type": "string"
+                              },
+                              "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              "createdBy": {
+                                "type": "object",
+                                "required": [
+                                  "_id",
+                                  "name",
+                                  "email"
+                                ],
+                                "properties": {
+                                  "_id": {
+                                    "type": "string"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "email": {
+                                    "type": "string",
+                                    "format": "email"
+                                  }
+                                }
+                              },
+                              "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                              }
+                            }
+                          }
+                        },
+                        "pagingCounter": {
+                          "type": "integer"
+                        },
+                        "Total Category": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Category_Paginate": {
+                    "value": {
+                      "success": true,
+                      "category": {
+                        "page": 2,
+                        "limit": 2,
+                        "nextPage": null,
+                        "prevPage": 1,
+                        "totalPages": 2,
+                        "hasNextPage": false,
+                        "hasPrevPage": true,
+                        "Category Data": [
+                          {
+                            "id": "69aa18aaec846b705a2d580f",
+                            "__v": 0,
+                            "_id": "69aa18aaec846b705a2d580f",
+                            "name": "category 1",
+                            "slug": "category-1",
+                            "createdAt": "2026-03-05T23:58:34.943Z",
+                            "createdBy": {
+                              "_id": "69a700a3fef1b9878d9d812e",
+                              "name": "dskfsdk",
+                              "email": "omarelm7766@gmail.com"
+                            },
+                            "updatedAt": "2026-03-05T23:58:34.943Z"
+                          },
+                          {
+                            "id": "69ab50138f3e7a45c115205d",
+                            "__v": 0,
+                            "_id": "69ab50138f3e7a45c115205d",
+                            "name": "category 6",
+                            "slug": "category-6",
+                            "image": {
+                              "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1772834834/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/10679/o6w7pwziruaj72k3kcyc.jpg"
+                            },
+                            "folderId": "10679",
+                            "createdAt": "2026-03-06T22:07:15.187Z",
+                            "createdBy": {
+                              "_id": "69a700a3fef1b9878d9d812e",
+                              "name": "dskfsdk",
+                              "email": "omarelm7766@gmail.com"
+                            },
+                            "updatedAt": "2026-03-06T22:07:15.187Z"
+                          }
+                        ],
+                        "pagingCounter": 3,
+                        "Total Category": 4
+                      }
+                    },
+                    "summary": "Category Paginate"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"3bb-LnAPKGmvRldu8tXXNpjRNLq5Ed0\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "2"
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            },
+            "example": "2"
+          }
+        ],
+        "operationId": "getUserCategoryPaginate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Category_Paginate": {
+                  "value": {
+                    "token": "754002"
+                  },
+                  "summary": "Category Paginate"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "Category Paginate"
+      }
+    },
+    "/user/order/pay-with-stripe": {
+      "post": {
+        "tags": [
+          "Order"
+        ],
+        "summary": "Pay With Stripe",
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "success",
+                    "paymentData"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "paymentData": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "object",
+                        "adaptive_pricing",
+                        "amount_subtotal",
+                        "amount_total",
+                        "automatic_tax",
+                        "branding_settings",
+                        "cancel_url",
+                        "collected_information",
+                        "created",
+                        "currency",
+                        "custom_fields",
+                        "custom_text",
+                        "customer_creation",
+                        "customer_details",
+                        "customer_email",
+                        "discounts",
+                        "expires_at",
+                        "invoice_creation",
+                        "livemode",
+                        "managed_payments",
+                        "metadata",
+                        "mode",
+                        "payment_method_collection",
+                        "payment_method_options",
+                        "payment_method_types",
+                        "payment_status",
+                        "phone_number_collection",
+                        "shipping_options",
+                        "status",
+                        "success_url",
+                        "total_details",
+                        "ui_mode",
+                        "url"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "mode": {
+                          "type": "string"
+                        },
+                        "locale": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "object": {
+                          "type": "string"
+                        },
+                        "status": {
+                          "type": "string"
+                        },
+                        "consent": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "created": {
+                          "type": "integer"
+                        },
+                        "invoice": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "ui_mode": {
+                          "type": "string"
+                        },
+                        "currency": {
+                          "type": "string"
+                        },
+                        "customer": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "livemode": {
+                          "type": "boolean"
+                        },
+                        "metadata": {
+                          "type": "object",
+                          "required": [
+                            "orderId"
+                          ],
+                          "properties": {
+                            "orderId": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "discounts": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "cancel_url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "expires_at": {
+                          "type": "integer"
+                        },
+                        "custom_text": {
+                          "type": "object",
+                          "properties": {
+                            "submit": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "after_submit": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "shipping_address": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "terms_of_service_acceptance": {
+                              "type": [
+                                "null"
+                              ]
+                            }
+                          }
+                        },
+                        "permissions": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "submit_type": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "success_url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "amount_total": {
+                          "type": "integer"
+                        },
+                        "payment_link": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "setup_intent": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "subscription": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "automatic_tax": {
+                          "type": "object",
+                          "required": [
+                            "enabled"
+                          ],
+                          "properties": {
+                            "status": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "provider": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "liability": {
+                              "type": [
+                                "null"
+                              ]
+                            }
+                          }
+                        },
+                        "client_secret": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "custom_fields": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "shipping_cost": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "total_details": {
+                          "type": "object",
+                          "required": [
+                            "amount_discount",
+                            "amount_shipping",
+                            "amount_tax"
+                          ],
+                          "properties": {
+                            "amount_tax": {
+                              "type": "integer"
+                            },
+                            "amount_discount": {
+                              "type": "integer"
+                            },
+                            "amount_shipping": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "customer_email": {
+                          "type": "string",
+                          "format": "email"
+                        },
+                        "origin_context": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "payment_intent": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "payment_status": {
+                          "type": "string"
+                        },
+                        "recovered_from": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "wallet_options": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "amount_subtotal": {
+                          "type": "integer"
+                        },
+                        "adaptive_pricing": {
+                          "type": "object",
+                          "required": [
+                            "enabled"
+                          ],
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "after_expiration": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "customer_account": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "customer_details": {
+                          "type": "object",
+                          "required": [
+                            "email",
+                            "tax_exempt"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email"
+                            },
+                            "phone": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "address": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "tax_ids": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "tax_exempt": {
+                              "type": "string"
+                            },
+                            "business_name": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "individual_name": {
+                              "type": [
+                                "null"
+                              ]
+                            }
+                          }
+                        },
+                        "invoice_creation": {
+                          "type": "object",
+                          "required": [
+                            "enabled",
+                            "invoice_data"
+                          ],
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            },
+                            "invoice_data": {
+                              "type": "object",
+                              "required": [
+                                "metadata"
+                              ],
+                              "properties": {
+                                "footer": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                },
+                                "issuer": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                },
+                                "metadata": {
+                                  "type": "object",
+                                  "properties": {}
+                                },
+                                "description": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                },
+                                "custom_fields": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                },
+                                "account_tax_ids": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                },
+                                "rendering_options": {
+                                  "type": [
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "managed_payments": {
+                          "type": "object",
+                          "required": [
+                            "enabled"
+                          ],
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "shipping_options": {
+                          "type": "array",
+                          "items": {}
+                        },
+                        "branding_settings": {
+                          "type": "object",
+                          "required": [
+                            "background_color",
+                            "border_style",
+                            "button_color",
+                            "display_name",
+                            "font_family"
+                          ],
+                          "properties": {
+                            "icon": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "logo": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "font_family": {
+                              "type": "string"
+                            },
+                            "border_style": {
+                              "type": "string"
+                            },
+                            "button_color": {
+                              "type": "string"
+                            },
+                            "display_name": {
+                              "type": "string"
+                            },
+                            "background_color": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "customer_creation": {
+                          "type": "string"
+                        },
+                        "consent_collection": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "client_reference_id": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "currency_conversion": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "payment_method_types": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "allow_promotion_codes": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "collected_information": {
+                          "type": "object",
+                          "properties": {
+                            "business_name": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "individual_name": {
+                              "type": [
+                                "null"
+                              ]
+                            },
+                            "shipping_details": {
+                              "type": [
+                                "null"
+                              ]
+                            }
+                          }
+                        },
+                        "integration_identifier": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "payment_method_options": {
+                          "type": "object",
+                          "required": [
+                            "card"
+                          ],
+                          "properties": {
+                            "card": {
+                              "type": "object",
+                              "required": [
+                                "request_three_d_secure"
+                              ],
+                              "properties": {
+                                "request_three_d_secure": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "phone_number_collection": {
+                          "type": "object",
+                          "required": [
+                            "enabled"
+                          ],
+                          "properties": {
+                            "enabled": {
+                              "type": "boolean"
+                            }
+                          }
+                        },
+                        "payment_method_collection": {
+                          "type": "string"
+                        },
+                        "billing_address_collection": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "shipping_address_collection": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "saved_payment_method_options": {
+                          "type": [
+                            "null"
+                          ]
+                        },
+                        "payment_method_configuration_details": {
+                          "type": [
+                            "null"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Pay_With_Stripe": {
+                    "value": {
+                      "message": "Order Done Successfully",
+                      "success": true,
+                      "paymentData": {
+                        "id": "cs_test_a14NFb3JwntyMPP9VhvZp5s4Q2dHhpZnc9mvVezQDhbXD9eJMsscnGHfya",
+                        "url": "https://checkout.stripe.com/c/pay/cs_test_a14NFb3JwntyMPP9VhvZp5s4Q2dHhpZnc9mvVezQDhbXD9eJMsscnGHfya#fidnandhYHdWcXxpYCc%2FJ2FgY2RwaXEnKSdicGRmZGhqaWBTZHdsZGtxJz8nZmprcXdqaScpJ2R1bE5gfCc%2FJ3VuWnFgdnFaMDRUXT1yaEA2bGhKcWx2M3VtXDVPbXdzb1RWYkduSHVodmwwMktWM21TXUlUT091T1BhN09Lc2NRSXNVZFNHdkFLVU50Tld0cVJUUk9pazZEdXJUZ05Sa041NWp1YXd9N2NiJyknY3dqaFZgd3Ngdyc%2FcXdwYCknZ2RmbmJ3anBrYUZqaWp3Jz8nJmNjY2NjYycpJ2lkfGpwcVF8dWAnPyd2bGtiaWBabHFgaCcpJ2BrZGdpYFVpZGZgbWppYWB3dic%2FcXdwYHgl",
+                        "mode": "payment",
+                        "locale": null,
+                        "object": "checkout.session",
+                        "status": "open",
+                        "consent": null,
+                        "created": 1784640962,
+                        "invoice": null,
+                        "ui_mode": "hosted_page",
+                        "currency": "egp",
+                        "customer": null,
+                        "livemode": false,
+                        "metadata": {
+                          "orderId": "6a5f75a708f18e621e3d5094"
+                        },
+                        "discounts": [],
+                        "cancel_url": "https://www.npmjs.com/package//stripe?activeTab=versions",
+                        "expires_at": 1784727362,
+                        "custom_text": {
+                          "submit": null,
+                          "after_submit": null,
+                          "shipping_address": null,
+                          "terms_of_service_acceptance": null
+                        },
+                        "permissions": null,
+                        "submit_type": null,
+                        "success_url": "https://www.facebook.com/",
+                        "amount_total": 22500000000,
+                        "payment_link": null,
+                        "setup_intent": null,
+                        "subscription": null,
+                        "automatic_tax": {
+                          "status": null,
+                          "enabled": false,
+                          "provider": null,
+                          "liability": null
+                        },
+                        "client_secret": null,
+                        "custom_fields": [],
+                        "shipping_cost": null,
+                        "total_details": {
+                          "amount_tax": 0,
+                          "amount_discount": 0,
+                          "amount_shipping": 0
+                        },
+                        "customer_email": "omarelm7766@gmail.com",
+                        "origin_context": null,
+                        "payment_intent": null,
+                        "payment_status": "unpaid",
+                        "recovered_from": null,
+                        "wallet_options": null,
+                        "amount_subtotal": 22500000000,
+                        "adaptive_pricing": {
+                          "enabled": false
+                        },
+                        "after_expiration": null,
+                        "customer_account": null,
+                        "customer_details": {
+                          "name": null,
+                          "email": "omarelm7766@gmail.com",
+                          "phone": null,
+                          "address": null,
+                          "tax_ids": null,
+                          "tax_exempt": "none",
+                          "business_name": null,
+                          "individual_name": null
+                        },
+                        "invoice_creation": {
+                          "enabled": false,
+                          "invoice_data": {
+                            "footer": null,
+                            "issuer": null,
+                            "metadata": {},
+                            "description": null,
+                            "custom_fields": null,
+                            "account_tax_ids": null,
+                            "rendering_options": null
+                          }
+                        },
+                        "managed_payments": {
+                          "enabled": false
+                        },
+                        "shipping_options": [],
+                        "branding_settings": {
+                          "icon": null,
+                          "logo": null,
+                          "font_family": "default",
+                          "border_style": "rounded",
+                          "button_color": "#0074d4",
+                          "display_name": "",
+                          "background_color": "#ffffff"
+                        },
+                        "customer_creation": "if_required",
+                        "consent_collection": null,
+                        "client_reference_id": null,
+                        "currency_conversion": null,
+                        "payment_method_types": [
+                          "card"
+                        ],
+                        "allow_promotion_codes": null,
+                        "collected_information": {
+                          "business_name": null,
+                          "individual_name": null,
+                          "shipping_details": null
+                        },
+                        "integration_identifier": null,
+                        "payment_method_options": {
+                          "card": {
+                            "request_three_d_secure": "automatic"
+                          }
+                        },
+                        "phone_number_collection": {
+                          "enabled": false
+                        },
+                        "payment_method_collection": "if_required",
+                        "billing_address_collection": null,
+                        "shipping_address_collection": null,
+                        "saved_payment_method_options": null,
+                        "payment_method_configuration_details": null
+                      }
+                    },
+                    "summary": "Pay With Stripe"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"b77-gaOaxjTRBuIB47/ZMvIOopKMAwM\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "Created"
+          }
+        },
+        "operationId": "postUserOrderPay-with-stripe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "orderId"
+                ],
+                "properties": {
+                  "orderId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Pay_With_Stripe": {
+                  "value": {
+                    "orderId": "6a5f75a708f18e621e3d5094"
+                  },
+                  "summary": "Pay With Stripe"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Order"
+        ],
+        "x-fern-sdk-method-name": "Pay With Stripe"
+      }
+    },
+    "/user/category/69ab50138f3e7a45c115205d": {
+      "get": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "Category By ID",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "success",
+                    "CategoryData"
+                  ],
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "CategoryData": {
+                      "type": "object",
+                      "required": [
+                        "_id",
+                        "name",
+                        "image",
+                        "folderId",
+                        "createdBy",
+                        "slug",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "image": {
+                          "type": "object",
+                          "required": [
+                            "secure_url",
+                            "public_id",
+                            "_id"
+                          ],
+                          "properties": {
+                            "_id": {
+                              "type": "string"
+                            },
+                            "public_id": {
+                              "type": "string"
+                            },
+                            "secure_url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "folderId": {
+                          "type": "string"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "object",
+                          "required": [
+                            "_id",
+                            "name",
+                            "email"
+                          ],
+                          "properties": {
+                            "_id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "email": {
+                              "type": "string",
+                              "format": "email"
+                            }
+                          }
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Category_By_ID": {
+                    "value": {
+                      "success": true,
+                      "CategoryData": {
+                        "__v": 0,
+                        "_id": "69ab50138f3e7a45c115205d",
+                        "name": "category 6",
+                        "slug": "category-6",
+                        "image": {
+                          "_id": "69ab50138f3e7a45c115205e",
+                          "public_id": "Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/10679/o6w7pwziruaj72k3kcyc",
+                          "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1772834834/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/10679/o6w7pwziruaj72k3kcyc.jpg"
+                        },
+                        "folderId": "10679",
+                        "createdAt": "2026-03-06T22:07:15.187Z",
+                        "createdBy": {
+                          "_id": "69a700a3fef1b9878d9d812e",
+                          "name": "dskfsdk",
+                          "email": "omarelm7766@gmail.com"
+                        },
+                        "updatedAt": "2026-03-06T22:07:15.187Z"
+                      }
+                    },
+                    "summary": "Category By ID"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"25f-sInT/jTPCoYWF0HPXPw8CnDit0U\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "getUserCategory69ab50138f3e7a45c115205d",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string"
+                  }
+                }
+              },
+              "examples": {
+                "Category_By_ID": {
+                  "value": {
+                    "token": "754002"
+                  },
+                  "summary": "Category By ID"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "Category By ID"
+      }
+    },
+    "/dashboard/category/69af2e767db7bfea07ec2bcc": {
+      "put": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "Update Cateory",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "CategoryUpdated"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "CategoryUpdated": {
+                      "type": "object",
+                      "required": [
+                        "_id",
+                        "name",
+                        "image",
+                        "folderId",
+                        "createdBy",
+                        "slug",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "image": {
+                          "type": "object",
+                          "required": [
+                            "secure_url",
+                            "public_id",
+                            "_id"
+                          ],
+                          "properties": {
+                            "_id": {
+                              "type": "string"
+                            },
+                            "public_id": {
+                              "type": "string"
+                            },
+                            "secure_url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "folderId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Update_Cateory": {
+                    "value": {
+                      "message": "Category Updated Successfully",
+                      "CategoryUpdated": {
+                        "__v": 0,
+                        "_id": "69af2e767db7bfea07ec2bcc",
+                        "name": "category 55",
+                        "slug": "category-55",
+                        "image": {
+                          "_id": "69af2e767db7bfea07ec2bcd",
+                          "public_id": "Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/0d88fa8a-8639-4760-8f35-8fac7f440290/gsgqmfzl5trm8udj5wg4",
+                          "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1773104690/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/0d88fa8a-8639-4760-8f35-8fac7f440290/gsgqmfzl5trm8udj5wg4.jpg"
+                        },
+                        "folderId": "0d88fa8a-8639-4760-8f35-8fac7f440290",
+                        "createdAt": "2026-03-09T20:32:54.149Z",
+                        "createdBy": "69a700a3fef1b9878d9d812e",
+                        "updatedAt": "2026-03-10T01:05:15.515Z"
+                      }
+                    },
+                    "summary": "Update Cateory"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"2a3-3B+tM5wUtETEHXNur15vXS34svw\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "putDashboardCategory69af2e767db7bfea07ec2bcc",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "Update Cateory"
+      }
+    },
+    "/dashboard/category/69b38e16bd161fdb3b061287": {
+      "delete": {
+        "tags": [
+          "Category"
+        ],
+        "summary": "Delete Category",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message",
+                    "success",
+                    "CategoryDataDeleted"
+                  ],
+                  "properties": {
+                    "message": {
+                      "type": "string"
+                    },
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "CategoryDataDeleted": {
+                      "type": "object",
+                      "required": [
+                        "_id",
+                        "name",
+                        "image",
+                        "folderId",
+                        "createdBy",
+                        "slug",
+                        "createdAt",
+                        "updatedAt",
+                        "__v"
+                      ],
+                      "properties": {
+                        "__v": {
+                          "type": "integer"
+                        },
+                        "_id": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "slug": {
+                          "type": "string"
+                        },
+                        "image": {
+                          "type": "object",
+                          "required": [
+                            "secure_url",
+                            "public_id",
+                            "_id"
+                          ],
+                          "properties": {
+                            "_id": {
+                              "type": "string"
+                            },
+                            "public_id": {
+                              "type": "string"
+                            },
+                            "secure_url": {
+                              "type": "string",
+                              "format": "uri"
+                            }
+                          }
+                        },
+                        "folderId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "createdBy": {
+                          "type": "string"
+                        },
+                        "updatedAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "Delete_Category": {
+                    "value": {
+                      "message": "Category Deleted Successfully",
+                      "success": true,
+                      "CategoryDataDeleted": {
+                        "__v": 0,
+                        "_id": "69b38e16bd161fdb3b061287",
+                        "name": "category 99",
+                        "slug": "category-99",
+                        "image": {
+                          "_id": "69b38e16bd161fdb3b061288",
+                          "public_id": "Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/a6ebdb92-2147-4fc7-b61f-f7276d16ed8a/pjve0mfvyzb2httr0c4x",
+                          "secure_url": "https://res.cloudinary.com/demurlcsy/image/upload/v1773374998/Ecommerce-Nest/User/69a700a3fef1b9878d9d812e/Category/a6ebdb92-2147-4fc7-b61f-f7276d16ed8a/pjve0mfvyzb2httr0c4x.jpg"
+                        },
+                        "folderId": "a6ebdb92-2147-4fc7-b61f-f7276d16ed8a",
+                        "createdAt": "2026-03-13T04:09:58.196Z",
+                        "createdBy": "69a700a3fef1b9878d9d812e",
+                        "updatedAt": "2026-03-13T04:09:58.196Z"
+                      }
+                    },
+                    "summary": "Delete Category"
+                  }
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "W/\"2b6-RQIabmBaJKkmYdewaF2RT2b8HGw\""
+              },
+              "Keep-Alive": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "timeout=5"
+              },
+              "Referrer-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "no-referrer"
+              },
+              "X-Frame-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "SAMEORIGIN"
+              },
+              "X-XSS-Protection": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "0"
+              },
+              "X-RateLimit-Limit": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "10"
+              },
+              "X-RateLimit-Reset": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "60"
+              },
+              "X-Download-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "noopen"
+              },
+              "Origin-Agent-Cluster": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "?1"
+              },
+              "X-RateLimit-Remaining": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "9"
+              },
+              "X-Content-Type-Options": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "nosniff"
+              },
+              "X-DNS-Prefetch-Control": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "off"
+              },
+              "Content-Security-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'self';img-src 'self' data:;object-src 'none';script-src 'self';script-src-attr 'none';style-src 'self' https: 'unsafe-inline';upgrade-insecure-requests"
+              },
+              "Strict-Transport-Security": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "max-age=31536000; includeSubDomains"
+              },
+              "Cross-Origin-Opener-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "Access-Control-Allow-Origin": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "*"
+              },
+              "Cross-Origin-Resource-Policy": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "same-origin"
+              },
+              "X-Permitted-Cross-Domain-Policies": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "none"
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "operationId": "deleteDashboardCategory69b38e16bd161fdb3b061287",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name",
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "Category"
+        ],
+        "x-fern-sdk-method-name": "Delete Category"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ]
+}
